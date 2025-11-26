@@ -5,18 +5,20 @@ import {
   getAccommodation,
   createAccommodation,
   updateAccommodation,
-  deleteAccommodation
+  deleteAccommodation,
+  getUniqueLocations
 } from "../controllers/accommodationController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Public routes
+// Public routes (specific first)
+router.get("/locations", getUniqueLocations);
 router.get("/", getAccommodations);
 router.get("/:id", getAccommodation);
 
-// Private routes (auth middleware will be added later)
+// Private routes (auth will be added later)
 router.post("/", createAccommodation);
 router.put("/:id", updateAccommodation);
 router.delete("/:id", deleteAccommodation);
